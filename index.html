@@ -1,0 +1,78 @@
+<!doctype html>  <!-- Declaración de HTML5 -->
+<html lang="es">  <!-- Idioma español para SEO y accesibilidad -->
+  <head>
+    <!-- METADATOS ESENCIALES -->
+    <meta charset="UTF-8" />  <!-- Codificación de caracteres para español -->
+    <meta name="Viewport" content="width=device-width, initial-scale=1.0" />  <!-- RESPONSIVE: adapta a móviles -->
+    <title>PopScore</title>  <!-- Título en pestaña del navegador -->
+    
+    <!-- RECURSOS EXTERNOS IMPORTANTES -->
+    <link rel="stylesheet" href="CSS/style.css" />  <!-- Estilos principales del sitio -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />  <!-- ICONOS: Biblioteca Font Awesome para iconos visuales -->
+  </head>
+
+  <body>
+    <!-- HEADER - NAVEGACIÓN PRINCIPAL -->
+    <header>
+      <nav class="navbar">
+        <div class="navdiv">
+          <!-- LOGO CON ICONO -->
+          <div class="logo">
+            <a href="#"><i class="fa-solid fa-tv"></i> PopScore</a>  <!-- Icono TV + nombre marca -->
+          </div>
+          <ul>
+            <!-- MENÚ DE NAVEGACIÓN (actualmente solo Inicio) -->
+            <li><a href="#">Inicio</a></li>
+
+            <!-- BOTÓN DE ACCIÓN PRINCIPAL: Login -->
+            <a href="PAGINAS/login.html"><button class="btn">Iniciar Sesión</button></a>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL: CATÁLOGO INTERACTIVO -->
+    <section class="catalogo-peliculas">
+      
+      <!-- SISTEMA DE FILTROS Y BÚSQUEDA -->
+      <div class="filtros">
+        <!-- BUSCADOR POR TEXTO -->
+        <input type="text" id="buscar" placeholder="Buscar película..." />
+        
+        <!-- FILTRO POR GÉNERO (9 categorías) -->
+        <select id="filtro-genero">
+          <option value="todos">Todos los géneros</option>
+          <option value="Acción">Acción</option>
+          <option value="Animación">Animación</option>
+          <!-- ... otros géneros ... -->
+        </select>
+        
+        <!-- BOTÓN DE ORDENACIÓN DINÁMICA -->
+        <button id="btn-ordenar">Ordenar por Año ↓</button>  <!-- Flecha indica orden descendente -->
+      </div>
+
+      <!-- CONTENEDOR DINÁMICO: Aquí se cargarán las películas mediante JavaScript -->
+      <div id="contenedor-peliculas" class="grid-peliculas"></div>  <!-- ELEMENTO CRÍTICO: contenido generado por JS -->
+
+      <!-- PAGINACIÓN: Control de navegación entre páginas -->
+      <div class="controles">
+        <button id="btn-anterior">← Anterior</button>
+        <span id="pagina-actual">Página 1</span>  <!-- Indicador de página actual -->
+        <button id="btn-siguiente">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- FOOTER: Información legal -->
+    <footer class="footer">
+      © 2026 PopScore. Todos los derechos reservados  <!-- Nota: año futuro 2026 -->
+    </footer>
+
+    <!-- SCRIPT PRINCIPAL: Aquí está la lógica de la aplicación -->
+    <script src="JS/script.js"></script>  <!-- ARCHIVO CRÍTICO: maneja filtros, paginación y carga de datos -->
+  </body>
+  <!-- NOTA: No hay contenido dentro de este script, probablemente espacio para código adicional -->
+  <script></script>
+</html>

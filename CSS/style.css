@@ -1,0 +1,1371 @@
+/* ===== RESET Y CONFIGURACIONES GLOBALES ===== */
+/* Reset básico para eliminar márgenes y paddings predeterminados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye padding y border en el ancho/alto */
+}
+
+/* Configuración base del cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212; /* Fondo oscuro moderno */
+    color: #f5f5f5; /* Texto claro para buen contraste */
+    line-height: 1.6; /* Espaciado entre líneas */
+}
+
+/* ===== HEADER Y NAVEGACIÓN ===== */
+.header {
+    background-color: #6C63FF; /* Color principal de la marca */
+    color: #f5f5f5;
+    padding: 10px 20px;
+}
+
+.navbar {
+    background: #6C63FF; /* Mantiene consistencia con header */
+    font-family: Calibri, sans-serif; /* Fuente alternativa */
+    padding: 0 15px;
+}
+
+/* Contenedor flexible para logo y menú */
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+}
+
+/* Logo principal */
+.logo a {
+    font-size: 35px;
+    font-weight: 600;
+    color: #f5f5f5;
+    text-decoration: none;
+    transition: color 0.3s ease; /* Transición suave para hover */
+}
+
+.logo a:hover {
+    color: #ffd700; /* Cambia a dorado al pasar el mouse */
+}
+
+/* Menú de navegación */
+.navbar ul {
+    display: flex;
+    align-items: center;
+    list-style: none; /* Elimina viñetas */
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline-block;
+}
+
+.navbar li a {
+    color: #f5f5f5;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 25px;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease; /* Transición para todos los cambios */
+}
+
+.navbar li a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Fondo semitransparente */
+    transform: translateY(-2px); /* Efecto de elevación */
+}
+
+/* ===== BOTÓN PRINCIPAL REUTILIZABLE ===== */
+/* Importado desde Uiverse.io con modificaciones */
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  width: 170px;
+  height: 40px;
+  font-size: 18px;
+  background: #fff;
+  border: none;
+  border-radius: 50px; /* Bordes completamente redondeados */
+  color: #000;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.btn:hover {
+  box-shadow: inset 0 0 0 4px #ef476f, 
+              inset 0 0 0 8px #ffd166, 
+              inset 0 0 0 12px #06d6a0,
+              inset 0 0 0 16px #118ab2; /* Efecto de múltiples bordes */
+  background: #073b4c;
+  color: #fff;
+}
+
+/* ===== CATÁLOGO DE PELÍCULAS (PÁGINA PRINCIPAL) ===== */
+.catalogo-peliculas {
+    max-width: 1200px; /* Ancho máximo centrado */
+    margin: 40px auto; /* Centrado horizontal */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Barra de filtros */
+.filtros {
+    display: flex;
+    gap: 15px; /* Espaciado entre elementos */
+    margin-bottom: 30px;
+    flex-wrap: wrap; /* Permite que los elementos se ajusten en móviles */
+}
+
+/* Inputs y selects de filtros */
+.filtros input, 
+.filtros select {
+    padding: 12px 15px;
+    border: 2px solid #6C63FF;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #1e1e1e; /* Fondo oscuro para inputs */
+    color: #f5f5f5;
+    flex: 1; /* Ocupa espacio disponible */
+    min-width: 200px; /* Ancho mínimo */
+    transition: border-color 0.3s ease;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    outline: none;
+    border-color: #ffd700; /* Borde dorado al enfocar */
+}
+
+.filtros input::placeholder {
+    color: #aaa; /* Color tenue para placeholder */
+}
+
+/* Botón de filtros */
+.filtros button {
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.filtros button:hover {
+    transform: translateY(-2px); /* Efecto de elevación */
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4); /* Sombra con color de marca */
+}
+
+/* Grid de tarjetas de películas */
+.grid-peliculas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Grid responsivo */
+    gap: 30px; /* Espaciado entre tarjetas */
+    margin-bottom: 40px;
+}
+
+/* ===== TARJETAS DE PELÍCULAS MEJORADAS ===== */
+.tarjeta-pelicula {
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden; /* Oculta contenido que sobresale */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column; /* Organización vertical */
+}
+
+.tarjeta-pelicula:hover {
+    transform: translateY(-5px) scale(1.02); /* Efecto de elevación y crecimiento */
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
+    border-color: #6C63FF; /* Borde con color de marca */
+}
+
+/* Contenedor de imagen con altura fija */
+.contenedor-imagen {
+    width: 100%;
+    height: 300px; /* Altura fija para uniformidad */
+    overflow: hidden;
+    position: relative; /* Para posicionar elementos absolutos */
+}
+
+.imagen-portada {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta imagen sin distorsión */
+    transition: transform 0.5s ease; /* Zoom suave */
+}
+
+.tarjeta-pelicula:hover .imagen-portada {
+    transform: scale(1.05); /* Zoom al hover */
+}
+
+/* Badge de género sobre la imagen */
+.badge-imagen {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(108, 99, 255, 0.9); /* Fondo semitransparente */
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px; /* Forma de píldora */
+    font-size: 0.8rem;
+    font-weight: bold;
+    backdrop-filter: blur(5px); /* Efecto de desenfoque */
+}
+
+/* Contenido debajo de la imagen */
+.contenido-pelicula {
+    padding: 20px;
+    flex-grow: 1; /* Ocupa espacio disponible */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Título de la película */
+.titulo-pelicula {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    min-height: 3.2rem; /* Altura mínima para uniformidad */
+}
+
+/* Información de director y año */
+.info-pelicula {
+    margin-bottom: 15px;
+}
+
+.detalle-pelicula {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #aaa;
+    display: flex;
+    align-items: flex-start;
+}
+
+.detalle-pelicula strong {
+    color: #6C63FF;
+    min-width: 70px; /* Ancho fijo para alineación */
+    display: inline-block;
+}
+
+.detalle-pelicula span {
+    color: #f5f5f5;
+    flex: 1;
+}
+
+/* Badge de género adicional */
+.badge-genero {
+    display: inline-block;
+    background: rgba(108, 99, 255, 0.1);
+    color: #6C63FF;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid #6C63FF;
+    margin-top: 5px;
+    align-self: flex-start;
+}
+
+/* Descripción con efecto de desvanecimiento */
+.descripcion {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.5;
+    height: 4.2rem; /* Altura fija */
+    overflow: hidden; /* Oculta texto excedente */
+    position: relative;
+    flex-grow: 1;
+}
+
+.descripcion::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30%;
+    height: 1.5em;
+    background: linear-gradient(to right, transparent, #1e1e1e); /* Efecto fade */
+}
+
+/* ===== CONTROLES DE PAGINACIÓN ===== */
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.controles button {
+    padding: 10px 25px;
+    background: #6C63FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.controles button:hover:not(:disabled) {
+    background: #4a43d4;
+    transform: translateY(-2px);
+}
+
+.controles button:disabled {
+    background: #333; /* Color apagado */
+    color: #666;
+    cursor: not-allowed;
+    transform: none; /* Sin efecto hover */
+}
+
+#pagina-actual {
+    font-weight: bold;
+    color: #f5f5f5;
+    font-size: 1.1rem;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #6C63FF;
+    color: white;
+    margin-top: 50px;
+}
+
+/* ===== ESTADOS Y MENSAJES ===== */
+.no-resultados {
+    text-align: center;
+    color: #aaa;
+    font-size: 1.2rem;
+    padding: 40px;
+    grid-column: 1 / -1; /* Ocupa todas las columnas del grid */
+}
+
+.error {
+    color: #ff6b6b;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 107, 107, 0.1); /* Fondo semitransparente rojo */
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* ===== RESPONSIVE DESIGN (COMPARTIDO) ===== */
+@media (max-width: 768px) {
+    .navdiv {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px 0;
+    }
+    
+    .navbar ul {
+        flex-wrap: wrap; /* Permite que los elementos se envuelvan */
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .navbar li a {
+        margin-right: 10px;
+        font-size: 16px;
+    }
+    
+    .logo a {
+        font-size: 28px; /* Tamaño reducido */
+    }
+    
+    .filtros {
+        flex-direction: column; /* Apila elementos verticalmente */
+    }
+    
+    .filtros input,
+    .filtros select,
+    .filtros button {
+        width: 100%; /* Ocupa ancho completo */
+        min-width: auto;
+    }
+    
+    .grid-peliculas {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Columnas más estrechas */
+        gap: 20px;
+    }
+    
+    .contenedor-imagen {
+        height: 250px; /* Altura reducida */
+    }
+    
+    .titulo-pelicula {
+        font-size: 1.1rem;
+    }
+    
+    .controles {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-peliculas {
+        grid-template-columns: 1fr; /* Una sola columna */
+    }
+    
+    .contenedor-imagen {
+        height: 280px;
+    }
+    
+    .navbar button {
+        width: 100px; /* Botones más pequeños */
+        padding: 8px;
+    }
+    
+    .catalogo-peliculas {
+        padding: 0 15px; /* Padding reducido */
+    }
+}
+
+/* ===== ESTILOS PARA PÁGINA DE LOGIN ===== */
+
+/* Contenedor principal del login */
+.login-container {
+    min-height: calc(100vh - 140px); /* Ocupa altura completa menos header/footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+}
+
+/* Tarjeta del formulario */
+.login-card {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6C63FF, #4a43d4, #6C63FF); /* Barra superior decorativa */
+}
+
+/* Encabezado del formulario */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    color: #f5f5f5;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.login-header p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Formulario */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Grupos de inputs */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: #f5f5f5;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-group input {
+    padding: 14px 16px;
+    background: #121212;
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: #f5f5f5;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #6C63FF;
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2); /* Glow effect */
+}
+
+.input-group input:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #ff6b6b; /* Borde rojo para inputs inválidos */
+}
+
+.input-feedback {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    min-height: 20px; /* Espacio reservado para mensajes de error */
+}
+
+/* Recordar usuario y olvidar contraseña */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.forgot-link {
+    color: #6C63FF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* Botón de login */
+.login-btn {
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0); /* Efecto de presionado */
+}
+
+/* Footer del formulario */
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.login-footer i {
+    color: #4CAF50; /* Ícono de seguridad verde */
+    margin-right: 5px;
+}
+
+/* Responsive login */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .login-btn {
+        padding: 14px; /* Padding reducido */
+    }
+}
+
+/* ===== ESTILOS PARA PÁGINA DE REGISTRO (SIMILARES A LOGIN) ===== */
+.signup-container {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+}
+
+.signup-card {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.signup-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6C63FF, #4a43d4, #6C63FF);
+}
+
+/* Encabezado de registro */
+.signup-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.signup-header h1 {
+    color: #f5f5f5;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.signup-header p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Botón de registro */
+.signup-btn {
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+}
+
+.signup-btn:active {
+    transform: translateY(0);
+}
+
+/* Enlace para iniciar sesión */
+.login-link {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.9rem;
+    padding: 15px 0;
+    border-top: 1px solid #333;
+    margin-top: 20px;
+}
+
+.login-link a {
+    color: #6C63FF;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* ===== ESTILOS PARA DASHBOARD (INTERACCIÓN CON PELÍCULAS) ===== */
+
+/* Sistema de calificación con estrellas */
+.stars {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.star {
+    font-size: 24px;
+    color: #666; /* Color gris por defecto */
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.star:hover {
+    color: #FFD700; /* Dorado al hover */
+    transform: scale(1.1); /* Ligero crecimiento */
+}
+
+.star.checked {
+    color: #FFD700; /* Dorado cuando está seleccionada */
+}
+
+/* Efecto para mantener estrellas a la derecha grises */
+.star:hover ~ .star {
+    color: #666;
+}
+
+/* Elementos específicos del dashboard en navbar */
+.user-welcome {
+    color: #f5f5f5;
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: rgba(108, 99, 255, 0.2);
+    border-radius: 20px; /* Forma de píldora */
+}
+
+.user-welcome i {
+    color: #6C63FF;
+}
+
+/* Enlace a favoritos */
+.favorites-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #f5f5f5;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.favorites-link:hover {
+    background-color: rgba(255, 107, 107, 0.2); /* Fondo rojo semitransparente */
+    color: #ff6b6b;
+}
+
+.favorites-link i {
+    color: #ff6b6b; /* Ícono rojo corazón */
+}
+
+/* Botón de logout personalizado */
+.logout-btn {
+    background: #ff6b6b;
+    border: none;
+    width: 150px;
+    height: 40px;
+    font-size: 16px;
+    border-radius: 50px; /* Completamente redondeado */
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background: #ff4757; /* Rojo más oscuro */
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+/* Botones de acción en tarjetas del dashboard */
+.btn-accion {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 100px;
+}
+
+.btn-vista {
+    background: rgba(76, 175, 80, 0.1); /* Verde semitransparente */
+    color: #4CAF50;
+    border: 2px solid #4CAF50;
+}
+
+.btn-vista:hover {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-favorito {
+    background: rgba(255, 107, 107, 0.1); /* Rojo semitransparente */
+    color: #ff6b6b;
+    border: 2px solid #ff6b6b;
+}
+
+.btn-favorito:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-favorito.favorited {
+    background: #ff6b6b; /* Rojo sólido cuando es favorito */
+    color: white;
+}
+
+/* ===== ESTILOS PARA PÁGINA DE RECOMENDACIONES ===== */
+
+/* Título principal */
+.page-title {
+    text-align: center;
+    margin: 30px 0 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
+}
+
+.page-title h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.page-title h1 i {
+    color: #ffd700; /* Ícono dorado */
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Sección de recomendaciones */
+.recommendations-section {
+    background: #1e1e1e;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #6C63FF; /* Línea divisoria */
+}
+
+.section-header h2 {
+    font-size: 1.8rem;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.section-header h2 i {
+    color: #6C63FF;
+}
+
+/* Tarjetas de recomendación */
+.recommendation-card-simple {
+    background: #2a2a2a; /* Fondo ligeramente más claro */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 1px solid #444;
+    animation: fadeIn 0.5s ease-out; /* Animación de entrada */
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.recommendation-card-simple:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(108, 99, 255, 0.2);
+    border-color: #6C63FF;
+}
+
+/* Encabezado con número de posición */
+.card-header-simple {
+    display: flex;
+    align-items: center;
+    background: rgba(108, 99, 255, 0.1);
+    padding: 15px 20px;
+    border-bottom: 1px solid #444;
+}
+
+.position-badge {
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Círculo perfecto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0; /* Evita que se reduzca */
+}
+
+.movie-title-simple {
+    font-size: 1.3rem;
+    color: #f5f5f5;
+    font-weight: bold;
+    flex: 1;
+}
+
+/* Contenido con imagen e información */
+.card-content-simple {
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+    .card-content-simple {
+        flex-direction: column; /* Apila verticalmente en móviles */
+    }
+}
+
+.movie-image-container {
+    width: 150px;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.movie-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.recommendation-card-simple:hover .movie-image {
+    transform: scale(1.05); /* Zoom suave al hover */
+}
+
+/* Información de la película */
+.movie-info {
+    flex: 1;
+}
+
+.movie-director {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #f5f5f5;
+    font-size: 1rem;
+}
+
+.movie-director i {
+    color: #6C63FF;
+}
+
+/* Explicación de la recomendación */
+.recommendation-explanation-simple {
+    background: rgba(108, 99, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 3px solid #6C63FF; /* Borde izquierdo acentuado */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+.recommendation-explanation-simple i {
+    color: #6C63FF;
+    margin-right: 8px;
+}
+
+/* Botón para marcar como vista */
+.btn-mark-viewed-simple {
+    background: linear-gradient(135deg, #6C63FF 0%, #4a43d4 100%);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-mark-viewed-simple:hover {
+    background: linear-gradient(135deg, #4a43d4 0%, #6C63FF 100%); /* Gradiente invertido */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+}
+
+/* Estado sin recomendaciones */
+.no-recommendations {
+    text-align: center;
+    padding: 40px 30px;
+    background: rgba(108, 99, 255, 0.05);
+    border-radius: 12px;
+    border: 2px dashed #6C63FF; /* Borde discontinuo */
+    margin-bottom: 30px;
+}
+
+.no-rec-content i {
+    color: #6C63FF;
+    margin-bottom: 20px;
+}
+
+/* Botón de actualizar recomendaciones */
+.btn-refresh {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); /* Gradiente verde */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.btn-refresh:hover {
+    background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* Animación para eliminar tarjetas */
+.removing {
+    animation: slideOut 0.5s ease-out forwards;
+}
+
+@keyframes slideOut {
+    0% { 
+        opacity: 1; 
+        transform: translateX(0); 
+        max-height: 500px;
+        margin-bottom: 25px;
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateX(100%); 
+        max-height: 0;
+        margin-bottom: 0;
+        padding: 0;
+        border: 0;
+    }
+}
+
+/* ===== ESTILOS PARA GRÁFICOS ESTADÍSTICOS ===== */
+.graficos-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 30px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.graficos-section h2 {
+    color: #2c3e50; /* Azul oscuro para contraste con fondo blanco */
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.graficos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grid responsivo */
+    gap: 25px;
+}
+
+.grafico-card {
+    background: #f8f9fa; /* Fondo gris claro */
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grafico-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.grafico-card h3 {
+    color: #34495e;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.canvas-container {
+    position: relative;
+    height: 300px; /* Altura fija para gráficos */
+    margin: 15px 0;
+}
+
+.grafico-descripcion {
+    color: #666;
+    font-size: 0.9em;
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee; /* Línea divisoria */
+}
+
+/* Responsive para gráficos */
+@media (max-width: 768px) {
+    .graficos-container {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+    }
+    
+    .canvas-container {
+        height: 250px; /* Altura reducida */
+    }
+}
+
+/* ===== ESTILOS PARA SECCIÓN DE EXPORTACIÓN CSV ===== */
+.export-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente morado */
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    color: white;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.export-section h3 {
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.export-section p {
+    opacity: 0.9;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+/* Botón de exportación */
+.btn-exportar-csv {
+    background: white;
+    color: #667eea; /* Color de texto que contrasta con fondo blanco */
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-exportar-csv:hover {
+    background: #f8f9fa; /* Fondo ligeramente más oscuro */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-exportar-csv:disabled {
+    background: #e0e0e0; /* Gris para estado deshabilitado */
+    color: #999;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Información de exportación */
+.export-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1); /* Fondo semitransparente blanco */
+    border-radius: 8px;
+    font-size: 0.9em;
+}
+
+.export-info p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Mensajes toast para exportación */
+.mensaje-exportacion {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50; /* Verde de éxito */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* Por encima de otros elementos */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.5s ease, slideOut 0.5s ease 2.5s forwards; /* Animación automática */
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%); /* Entra desde la derecha */
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%); /* Sale hacia la derecha */
+        opacity: 0;
+    }
+}
+
+/* Tabla de vista previa para exportación */
+.preview-table-container {
+    margin-top: 20px;
+    overflow-x: auto; /* Scroll horizontal en móviles */
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.preview-table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina espacios entre celdas */
+    color: #333; /* Texto oscuro para contraste */
+}
+
+.preview-table th {
+    background: #667eea; /* Color del encabezado */
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.preview-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee; /* Líneas divisorias */
+}
+
+.preview-table tr:hover {
+    background: #f5f7ff; /* Fondo azul claro al hover */
+}
+
+/* Badges para estados de películas */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.status-vista {
+    background: #4CAF50; /* Verde */
+    color: white;
+}
+
+.status-favorita {
+    background: #FF9800; /* Naranja */
+    color: white;
+}
+
+.status-pendiente {
+    background: #9E9E9E; /* Gris */
+    color: white;
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <!-- METADATOS BÁSICOS -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PopScore - Registrarse</title> <!-- Título específico para página de registro -->
+    
+    <!-- HOJAS DE ESTILO: Jerarquía de estilos -->
+    <link rel="stylesheet" href="../CSS/style.css" /> <!-- Estilos generales del sitio -->
+    <link rel="stylesheet" href="../CSS/signup.css" /> <!-- Estilos ESPECÍFICOS para registro -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- Iconos -->
+</head>
+
+<body>
+    <!-- HEADER COMPARTIDO: Mismo que la página principal -->
+    <header>
+        <nav class="navbar">
+            <div class="navdiv">
+                <!-- LOGO CON ENLACE AL INICIO -->
+                <div class="logo">
+                    <a href="../index.html"><i class="fa-solid fa-tv"></i> PopScore</a> <!-- IMPORTANTE: "../" para volver al directorio raíz -->
+                </div>
+                <ul>
+                    <!-- NAVEGACIÓN: Volver al inicio -->
+                    <li><a href="../index.html">Inicio</a></li>
+                    <!-- ACCIÓN ALTERNATIVA: Ir a login si ya tiene cuenta -->
+                    <a href="../PAGINAS/login.html"><button class="btn">Iniciar Sesión</button></a>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL: Formulario de registro -->
+    <main class="signup-container"> <!-- Contenedor principal para centrar contenido -->
+        <div class="signup-card"> <!-- Tarjeta de registro (estilo tipo card) -->
+            
+            <!-- ENCABEZADO DEL FORMULARIO -->
+            <div class="signup-header">
+                <h1><i class="fa-solid"></i> Registrarse</h1> <!-- Icono de "añadir usuario" -->
+                <p>Crea tu cuenta de PopScore</p> <!-- Texto descriptivo -->
+            </div>
+
+            <!-- FORMULARIO DE REGISTRO (elemento clave) -->
+            <form class="signup-form" id="signupForm"> <!-- ID importante para JavaScript -->
+                
+                <!-- CAMPO 1: Nombre -->
+                <div class="input-group">
+                    <label for="name">
+                        <i class="fa-solid fa-user"></i> Nombre <!-- Icono de usuario -->
+                    </label>
+                    <input type="text" id="name" name="name" placeholder="Nombre" required> <!-- required: validación HTML5 -->
+                    <div class="input-feedback"></div> <!-- CONTENEDOR PARA MENSAJES DE ERROR/ÉXITO -->
+                </div>
+                
+                <!-- CAMPO 2: Identificación -->
+                <div class="input-group">
+                    <label for="ID">
+                        <i class="fa-solid fa-address-card"></i> Identificación <!-- Icono de identificación -->
+                    </label>
+                    <input type="text" id="ID" name="ID" placeholder="123456789" required> <!-- Placeholder con formato ejemplo -->
+                    <div class="input-feedback"></div> <!-- Feedback específico para este campo -->
+                </div>
+
+                <!-- BOTÓN DE ENVÍO DEL FORMULARIO -->
+                <button type="submit" class="signup-btn"> <!-- type="submit" para enviar formulario -->
+                    <i class="fa-solid fa-user-plus"></i> Registrarse <!-- Mismo icono que el título -->
+                </button>
+
+                <!-- ENLACE ALTERNATIVO: Para usuarios existentes -->
+                <div class="login-link">
+                    ¿Ya tienes una cuenta? <a href="../PAGINAS/login.html">Inicia Sesión</a> <!-- Enlace a login.html -->
+                </div>
+            </form>
+
+            <!-- PIE DEL FORMULARIO: Mensaje de seguridad -->
+            <div class="login-footer">
+                <p><i class="fa-solid fa-shield"></i> Tu información está protegida</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER IGUAL AL DE INDEX.HTML -->
+    <footer class="footer">
+        © 2026 PopScore. Todos los derechos reservados
+    </footer>
+
+    <!-- SCRIPT ESPECÍFICO PARA REGISTRO -->
+    <script src="../JS/signup.js"></script> <!-- Lógica de validación y envío del formulario -->
+</body>
+</html>
